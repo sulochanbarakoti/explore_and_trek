@@ -1,72 +1,64 @@
-import { ImLocation2 } from "react-icons/im";
-import { MdAccessTimeFilled } from "react-icons/md";
+import { FiArrowUpRight, FiClock, FiMapPin } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { Trip } from "../../data";
-import { useNavigate } from "react-router-dom";
 
-const TravelStories = () => {
-  const navigate = useNavigate();
-
-  const handleClick = (id) => {
-    console.log(id, "Button clicked");
-    navigate(`/post/${id}`);
-  };
-  return (
-    <div className="space-y-2 mx-10">
-      <div className="mx-auto  lg:mx-0 flex flex-row justify-between items-center">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Best Trekking Deals
-          </h2>
-          <p className="mt-2 text-lg leading-8 text-gray-600">
-            Learn how to explore Nepal with our expert advice.
-          </p>
-        </div>
-        <div>
-          <button className="border-2 px-2 md:px-6 rounded-md border-primary hover:bg-primary hover:text-white hidden md:block">
-            More...
-          </button>
-        </div>
+const TravelStories = () => (
+  <section className="section-wrap py-14 sm:py-20">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow">Made for the moments in between</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          A few ways to find your Nepal
+        </h2>
+        <p className="mt-3 max-w-2xl text-slate-600">
+          Thoughtful routes, local knowledge, and plenty of space to make each
+          trip your own.
+        </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-between space-y-5 md:space-y-0">
-        {Trip.map((item, index) => (
-          <div
-            key={index}
-            className="border rounded-md shadow-lg hover:shadow-xl hover:cursor-pointer"
-            onClick={() => handleClick(item.tripId)}
-          >
-            <div className="w-full h-60 overflow-hidden">
-              <img
-                src={item.image}
-                alt=""
-                className="rounded-t-md w-full h-full object-cover"
-              />
-            </div>
-            <div className="px-3 py-5">
-              <div className="flex flex-row items-center font-semibold space-x-2">
-                <ImLocation2 color="green" size={20} />
-                <div className="text-primary">
-                  {item.tripDetails.ArrivalCity}
-                </div>
-              </div>
-              <div className="font-bold text-xl py-2">{item.tripName}</div>
-              <div className="line-clamp-2">{item.overview}</div>
-              <div className="font-semibold text-gray-400 flex flex-row items-center space-x-2 mt-2">
-                <MdAccessTimeFilled />
-                <div>{item.days} Days</div>
-              </div>
+      <Link
+        to="/destination"
+        className="inline-flex items-center gap-2 font-bold text-primary hover:text-[#0d3029]"
+      >
+        All journeys <FiArrowUpRight />
+      </Link>
+    </div>
+    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      {Trip.map((trip) => (
+        <Link
+          to={`/post/${trip.tripId}`}
+          key={trip.tripId}
+          className="image-zoom group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div className="relative h-60 overflow-hidden bg-slate-200">
+            <img
+              src={trip.image}
+              alt={trip.tripName}
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary">
+              <FiMapPin size={13} />
+              {trip.tripDetails.ArrivalCity}
+            </span>
+          </div>
+          <div className="p-5">
+            <h3 className="text-xl font-bold text-slate-900">{trip.tripName}</h3>
+            <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
+              {trip.overview[0]}
+            </p>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-semibold text-slate-500">
+              <span className="inline-flex items-center gap-2">
+                <FiClock className="text-primary" />
+                {trip.days} {trip.days === 1 ? "day" : "days"}
+              </span>
+              <span className="inline-flex items-center gap-1 text-primary">
+                Explore <FiArrowUpRight />
+              </span>
             </div>
           </div>
-        ))}
-      </div>
-      <div className="flex justify-center">
-        <div className=" md:hidden">
-          <button className="border-2 p-2 rounded-md border-primary hover:bg-primary hover:text-white">
-            View all Destination
-          </button>
-        </div>
-      </div>
+        </Link>
+      ))}
     </div>
-  );
-};
+  </section>
+);
 
 export default TravelStories;

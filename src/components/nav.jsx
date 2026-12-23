@@ -1,89 +1,94 @@
 import { useState } from "react";
-import { LuMenuSquare } from "react-icons/lu";
-import { FaHome } from "react-icons/fa";
+import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { GiHiking } from "react-icons/gi";
-import { PiPlanetFill } from "react-icons/pi";
-import { GiCycling } from "react-icons/gi";
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
+  const links = [
+    ["Home", "/"],
+    ["Destinations", "/destination"],
+    ["Experiences", "/activities"],
+    ["Contact", "/contact"],
+  ];
 
-  const toggleMenu = () => {
-    setOpenMenu(!openMenu);
-  };
   return (
-    <div className="p-4 bg-primary">
-      <nav>
-        <div className="container mx-auto flex justify-between items-center">
-          <div className="text-white font-bold text-xl flex flex-row items-center space-x-2">
+    <header className="relative z-30 bg-white shadow-[0_4px_24px_rgba(15,45,37,0.07)]">
+      <nav
+        className="section-wrap flex min-h-[76px] items-center justify-between gap-6"
+        aria-label="Main navigation"
+      >
+        <a href="/" className="flex items-center gap-3" aria-label="Explore and Trek home">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary text-white">
             <GiHiking size={25} />
-            <div className="text-xl">Explore & Trek In Nepal</div>
-          </div>
-          <div className="hidden lg:block">
-            <div className="flex flex-row space-x-10">
-              <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-                <FaHome />
-                <button>
-                  <a href="/">Home</a>
-                </button>
-              </div>
-              <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-                <PiPlanetFill />
-                <button>
-                  <a href="/destination">Destination</a>
-                </button>
-              </div>
-              <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-                <GiCycling />
-                <button>
-                  <a href="/activities">Activities</a>
-                </button>
-              </div>
-              <div className=" text-white font-semibold flex flex-row items-center space-x-2 hover:text-green-500">
-                <button>
-                  <a href="/contact">Contact</a>
-                </button>
-              </div>
-            </div>
-          </div>
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-primary">
+              Explore & Trek
+            </span>
+            <span className="mt-1 block text-sm font-semibold text-slate-600">
+              Nepal, beyond the ordinary
+            </span>
+          </span>
+        </a>
 
-          <div className="lg:hidden">
-            <button onClick={toggleMenu} className="text-white">
-              <div>
-                <LuMenuSquare size={24} />
-              </div>
-            </button>
-          </div>
+        <div className="hidden items-center gap-8 lg:flex">
+          {links.map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="text-sm font-semibold text-slate-600 transition hover:text-primary"
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            href="/dashboard"
+            className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-primary hover:text-primary"
+          >
+            Dashboard
+          </a>
+          <a
+            href="/contact"
+            className="rounded-full bg-primary px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#0d3029]"
+          >
+            Plan your trip
+          </a>
         </div>
-        <div className={`${openMenu ? "block" : "hidden"} lg:hidden`}>
-          <div className="flex flex-col space-y-2 mt-3">
-            <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-              <FaHome />
-              <button>
-                <a href="/">Home</a>
-              </button>
-            </div>
-            <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-              <PiPlanetFill />
-              <button>
-                <a href="/destination">Destination</a>
-              </button>
-            </div>
-            <div className="text-white flex flex-row items-center space-x-2 font-semibold hover:text-gray-300 hover:underline">
-              <GiCycling />
-              <button>
-                <a href="/activities">Activities</a>
-              </button>
-            </div>
-            <div className=" text-white font-bold flex flex-row items-center space-x-2">
-              <button>
-                <a href="/contact">Contact</a>
-              </button>
-            </div>
-          </div>
-        </div>
+
+        <button
+          type="button"
+          aria-label={openMenu ? "Close menu" : "Open menu"}
+          aria-expanded={openMenu}
+          onClick={() => setOpenMenu((open) => !open)}
+          className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 text-primary lg:hidden"
+        >
+          {openMenu ? <HiX size={23} /> : <HiOutlineMenuAlt3 size={23} />}
+        </button>
       </nav>
-    </div>
+      {openMenu && (
+        <div className="absolute inset-x-0 top-full border-t border-slate-100 bg-white px-5 pb-5 pt-2 shadow-xl lg:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col">
+            {[...links, ["Dashboard", "/dashboard"]].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setOpenMenu(false)}
+                className="border-b border-slate-100 py-3 font-semibold text-slate-700"
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href="/contact"
+              onClick={() => setOpenMenu(false)}
+              className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-bold text-white"
+            >
+              Plan your trip
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

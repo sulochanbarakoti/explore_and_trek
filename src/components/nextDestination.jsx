@@ -1,48 +1,71 @@
+import { Link } from "react-router-dom";
+import { FiArrowUpRight } from "react-icons/fi";
 import images from "../assets/images";
 
-const NextDestination = () => {
-  return (
-    <div className="space-y-2 mx-10">
-      <div className="font-semibold">Plan your trip to Nepal</div>
-      <div className=" text-3xl font-bold">Where to next?</div>
-      <div className="flex justify-end">
-        <div className="hidden md:block">
-          <button className="border-2 p-2 rounded-md border-primary hover:bg-primary hover:text-white">
-            View all Destination
-          </button>
-        </div>
+const destinations = [
+  {
+    title: "Into the Himalaya",
+    subtitle: "High trails & mountain mornings",
+    image: images.trekingHimalayan,
+  },
+  {
+    title: "Above the clouds",
+    subtitle: "Find your own quiet",
+    image: images.trekingCloud,
+  },
+  {
+    title: "Wild Chitwan",
+    subtitle: "Jungle paths & wildlife",
+    image: images.elephantSafari,
+  },
+];
+
+const NextDestination = () => (
+  <section className="section-wrap py-12 sm:py-16">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow">A country of many worlds</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Where will the trail take you?
+        </h2>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 space-y-5 md:space-y-0">
-        <div>
-          <div>
-            <img src={images.trekingHimalayan} alt="" className="rounded-lg" />
-          </div>
-          <div className="text-md font-bold p-2">Himalayan Trek</div>
-        </div>
-        <div>
-          <div>
-            <img src={images.trekingCloud} alt="" className="rounded-lg" />
-          </div>
-          <div className="text-md font-bold p-2">Trekking above cloud</div>
-        </div>
-        <div>
-          <div>
-            <img src={images.elephantSafari} alt="" className="rounded-lg" />
-          </div>
-          <div className="text-md font-bold p-2">
-            Elephant Safari in Chitwan
-          </div>
-        </div>
-      </div>
-      <div className="flex justify-center">
-        <div className="mx-10 md:mx-36 md:hidden">
-          <button className="border-2 p-2 rounded-md border-primary hover:bg-primary hover:text-white">
-            View all Destination
-          </button>
-        </div>
-      </div>
+      <Link
+        to="/destination"
+        className="inline-flex items-center gap-2 font-bold text-primary hover:text-[#0d3029]"
+      >
+        View all journeys <FiArrowUpRight />
+      </Link>
     </div>
-  );
-};
+    <div className="grid gap-5 md:grid-cols-3">
+      {destinations.map((destination, index) => (
+        <Link
+          to="/destination"
+          key={destination.title}
+          className="image-zoom group relative min-h-[330px] overflow-hidden rounded-2xl bg-slate-900 shadow-sm"
+        >
+          <img
+            src={destination.image}
+            alt={destination.title}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09231f]/85 via-[#09231f]/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#efd18b]">
+              0{index + 1} / Nepal
+            </span>
+            <h3 className="mt-2 text-2xl font-bold">{destination.title}</h3>
+            <div className="mt-1 flex items-center justify-between gap-3 text-sm text-white/80">
+              <span>{destination.subtitle}</span>
+              <FiArrowUpRight
+                size={21}
+                className="shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
+  </section>
+);
 
 export default NextDestination;

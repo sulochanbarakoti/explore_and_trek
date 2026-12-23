@@ -1,46 +1,46 @@
-import { MdDateRange } from "react-icons/md";
-import { FaPlaneArrival } from "react-icons/fa";
-import { BiTrip } from "react-icons/bi";
+import { FiMapPin, FiCalendar, FiCompass } from "react-icons/fi";
 
-const Card = () => {
-  return (
-    // <div className="flex flex-col md:flex-row justify-between mx-10 md:mx-36 space-y-5 md:space-y-0 space-x-0 md:space-x-32">
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-3 mx-10 space-y-5 md:space-y-0 ">
-      <div className="space-y-2 border-gray-300 border-2 rounded-md hover:shadow-2xl p-5">
-        <div>
-          <FaPlaneArrival size={34} color="green" />
+const steps = [
+  {
+    icon: FiMapPin,
+    number: "01",
+    title: "Choose your place",
+    text: "Tell us what draws you in: high mountain trails, living culture, or wild lowlands.",
+  },
+  {
+    icon: FiCalendar,
+    number: "02",
+    title: "Make it your own",
+    text: "Share your dates and pace. We’ll help shape a trip that feels right for you.",
+  },
+  {
+    icon: FiCompass,
+    number: "03",
+    title: "Go a little further",
+    text: "Meet your local guide, take the first step, and let Nepal do the rest.",
+  },
+];
+
+const Card = () => (
+  <section className="section-wrap grid gap-4 pt-8 md:grid-cols-3">
+    {steps.map(({ icon: Icon, number, title, text }) => (
+      <article
+        key={number}
+        className="rounded-2xl border border-[#e7e6de] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-7"
+      >
+        <div className="flex items-center justify-between">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf0e9] text-primary">
+            <Icon size={23} />
+          </span>
+          <span className="text-sm font-bold tracking-widest text-slate-300">
+            {number}
+          </span>
         </div>
-        <div className="text-lg font-bold">Pick Destination</div>
-        <div>
-          We are specialized in Trekking, Touring, Climbing adventure activities
-          of Nepal. We also organaize Tibet and Bhutan tours. Where do you want
-          to travel?
-        </div>
-      </div>
-      <div className="space-y-2 border-gray-300 border-2 rounded-md hover:shadow-2xl p-5">
-        <div>
-          <MdDateRange size={34} color="green" />
-        </div>
-        <div className="text-lg font-bold">Select Date</div>
-        <div>
-          Let us know your travel date with your tour details, we will help you
-          to pick a best time and months so that you will have your trip
-          lifetime memorable.
-        </div>
-      </div>
-      <div className="space-y-2 border-gray-300 border-2 rounded-md hover:shadow-2xl p-5">
-        <div>
-          <BiTrip size={34} color="green" />
-        </div>
-        <div className="text-lg font-bold">Book Your Trip</div>
-        <div>
-          Booking procedure with Great Adventure Treks is easy. You can make
-          direct payment trough the trip url. We 30% - 40% take booking fee of
-          package price.
-        </div>
-      </div>
-    </div>
-  );
-};
+        <h2 className="mt-5 text-xl font-bold text-slate-900">{title}</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+      </article>
+    ))}
+  </section>
+);
 
 export default Card;

@@ -8,28 +8,14 @@ import TravelStories from "../components/travelStories";
 
 const Root = () => {
   return (
-    <div className="space-y-10">
-      <div className="h-auto w-full">
-        <MainSlider />
-      </div>
-      <div className="flex justify-center items-start">
-        <ActivitySearch />
-      </div>
-      <div>
-        <Card />
-      </div>
-      <div>
-        <NextDestination />
-      </div>
-      <div>
-        <Feature />
-      </div>
-      <div>
-        <TravelStories />
-      </div>
-      <div>
-        <BlogPosts />
-      </div>
+    <div className="pb-14">
+      <MainSlider />
+      <ActivitySearch />
+      <Card />
+      <NextDestination />
+      <Feature />
+      <TravelStories />
+      <BlogPosts />
     </div>
   );
 };

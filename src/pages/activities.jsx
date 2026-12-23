@@ -1,90 +1,73 @@
-import images from "../assets/images";
+import { FiArrowUpRight, FiCompass } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { Trip } from "../../data";
 
-const Activities = () => {
-  const activities = [
-    {
-      title: "Everest Base Camp Trek",
-      description:
-        "A thrilling trek to the base of the world's highest peak. Experience breathtaking views and rich Sherpa culture.",
-      image: images.everest,
-      blogLink: "/blog/everest-base-camp-trek",
-    },
-    {
-      title: "Annapurna Circuit",
-      description:
-        "Experience diverse landscapes and cultures on this classic trek. Discover lush valleys and majestic mountains.",
-      image: images.ebc,
-      blogLink: "/blog/annapurna-circuit",
-    },
-    {
-      title: "Langtang Valley Trek",
-      description:
-        "Explore the beautiful Langtang Valley and its stunning mountains. A perfect blend of nature and adventure.",
-      image: images.labuche,
-      blogLink: "/blog/langtang-valley-trek",
-    },
-    {
-      title: "Gosaikunda Trek",
-      description:
-        "A serene trek to the sacred lakes of Gosaikunda. Ideal for spiritual seekers and nature lovers.",
-      image: images.treking,
-      blogLink: "/blog/gosaikunda-trek",
-    },
-    {
-      title: "Paragliding in Pokhara",
-      description:
-        "Soar high above the stunning landscapes of Pokhara. Experience the thrill of flying with panoramic views.",
-      image: images.pokhara,
-      blogLink: "/blog/paragliding-pokhara",
-    },
-    {
-      title: "Rafting in Bhote Koshi",
-      description:
-        "Experience the adrenaline rush of rafting in the Bhote Koshi river. A perfect adventure for thrill-seekers.",
-      image: images.helicopter,
-      blogLink: "/blog/rafting-bhote-koshi",
-    },
-  ];
+const Activities = () => (
+  <main className="pb-16">
+    <section className="bg-[#eaece4] py-14 sm:py-20">
+      <div className="section-wrap">
+        <p className="eyebrow">Make room for wonder</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+          Find the adventure that feels like you.
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          Slow cultural discoveries, days on the trail, and the wild beauty in
+          between. Start with a feeling; we’ll help with the details.
+        </p>
+      </div>
+    </section>
 
-  return (
-    <div className="h-auto w-full flex flex-col items-center bg-gray-50 p-5">
-      <h1 className="text-4xl font-bold mb-10">
-        Adventure Activities in Nepal
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {activities.map((activity, index) => (
-          <div
-            key={index}
-            className="bg-white shadow-lg rounded-lg overflow-hidden transition-transform transform hover:scale-105"
+    <section className="section-wrap pt-10 sm:pt-14">
+      <div className="mb-7 flex items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow">Choose your pace</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            Journeys worth getting out of bed for
+          </h2>
+        </div>
+        <FiCompass size={30} className="hidden text-primary sm:block" />
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {Trip.map((trip) => (
+          <article
+            key={trip.tripId}
+            className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
           >
-            <img
-              src={activity.image}
-              alt={activity.title}
-              className="w-full h-48 object-cover"
-            />
+            <Link
+              to={`/post/${trip.tripId}`}
+              className="image-zoom relative block h-56 overflow-hidden bg-slate-200"
+            >
+              <img
+                src={trip.image}
+                alt={trip.tripName}
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary">
+                {trip.days} {trip.days === 1 ? "day" : "days"}
+              </span>
+            </Link>
             <div className="p-5">
-              <h2 className="text-2xl font-semibold mb-2">{activity.title}</h2>
-              <p className="text-gray-700 mb-4">{activity.description}</p>
-              <a
-                href={activity.blogLink}
-                className="text-blue-500 hover:underline"
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                {trip.tripDetails.ArrivalCity} · {trip.tripDetails.BestSeason}
+              </p>
+              <h3 className="mt-2 text-xl font-bold text-slate-900">
+                {trip.tripName}
+              </h3>
+              <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
+                {trip.overview[0]}
+              </p>
+              <Link
+                to={`/post/${trip.tripId}`}
+                className="mt-5 inline-flex items-center gap-2 font-bold text-primary hover:text-[#0d3029]"
               >
-                Read More
-              </a>
+                Discover this trip <FiArrowUpRight />
+              </Link>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-      <div className="mt-10 text-center">
-        <p className="text-lg">
-          Ready for your adventure? Contact us to learn more!
-        </p>
-        <button className="mt-3 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
-          Get Started
-        </button>
-      </div>
-    </div>
-  );
-};
+    </section>
+  </main>
+);
 
 export default Activities;

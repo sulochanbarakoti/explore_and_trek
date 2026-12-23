@@ -1,3 +1,156 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172b25;
+  background: #f8f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --forest: #16483c;
+  --forest-dark: #0d3029;
+  --moss: #718477;
+  --sand: #f1eadb;
+  --gold: #dfb45b;
+  --ink: #172b25;
+  --paper: #f8f7f2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #d7e5d9;
+  color: var(--forest-dark);
+}
+
+.hero-slide {
+  position: relative;
+  min-height: 560px;
+  height: min(76vh, 780px);
+  overflow: hidden;
+  background: var(--forest-dark);
+}
+
+.hero-slide > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-reveal 1.2s ease-out both;
+}
+
+.hero-slide::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(8 30 26 / 78%) 0%,
+    rgb(8 30 26 / 47%) 46%,
+    rgb(8 30 26 / 8%) 100%
+  );
+  content: "";
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 2rem, 1200px);
+  height: 100%;
+  min-height: inherit;
+  margin-inline: auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 5rem;
+  color: white;
+}
+
+.hero-carousel .react-multiple-carousel__arrow {
+  z-index: 2;
+  background: rgb(13 48 41 / 65%);
+}
+
+.hero-carousel .react-multiple-carousel__arrow:hover {
+  background: var(--forest);
+}
+
+.hero-carousel .react-multi-carousel-dot button {
+  border-color: white;
+}
+
+.hero-carousel .react-multi-carousel-dot--active button {
+  background: var(--gold);
+}
+
+.eyebrow {
+  color: var(--forest);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-wrap {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+.soft-shadow {
+  box-shadow: 0 20px 55px rgb(26 54 45 / 9%);
+}
+
+.image-zoom img {
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.image-zoom:hover img {
+  transform: scale(1.045);
+}
+
+@keyframes hero-reveal {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
